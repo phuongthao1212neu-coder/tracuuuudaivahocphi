@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tra cứu ưu đãi & Học phí 2027</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f4f8;color:#1a202c;min-height:100vh}
+.ctn{max-width:1200px;margin:0 auto;padding:16px}
+.hdr{background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;padding:20px 24px;border-radius:12px;margin-bottom:18px}
+.hdr h1{font-size:22px}.hdr .st{font-size:12px;opacity:.85;margin-top:4px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:2px solid #e2e8f0;background:#fff;flex:1;text-align:center;transition:.15s}
+.tab:hover{border-color:#90cdf4}.tab.on{background:#2b6cb0;color:#fff;border-color:#2b6cb0}
+.pnl{display:none}.pnl.on{display:block}
+.stabs{display:flex;gap:4px;margin-bottom:12px;background:#e2e8f0;border-radius:8px;padding:3px}
+.stab{flex:1;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;text-align:center;transition:.15s;background:transparent}
+.stab.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.pnl-s{display:none}.pnl-s.on{display:block}
+.crd{background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);margin-bottom:14px}
+.crd h3{font-size:15px;font-weight:600;color:#1a202c;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.gold{background:linear-gradient(135deg,#f6e05e,#ed8936);border-radius:10px;padding:14px 18px;margin-bottom:14px;color:#744210;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.85}}
+.gold .icon{font-size:26px}
+.tbl-wrap{max-height:420px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{position:sticky;top:0;background:#f7fafc;font-weight:600;color:#4a5568;padding:7px 10px;text-align:center;border-bottom:2px solid #e2e8f0;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
+th:first-child{z-index:2}
+td{padding:8px 10px;border-bottom:1px solid #f0f4f8;text-align:center;vertical-align:middle;border-radius:4px}
+tr:hover{background:#f7fafc}
+td.high{background:#ebf8ff !important;font-weight:600;box-shadow:inset 0 0 0 1px #90cdf4}
+td.high:hover{box-shadow:inset 0 0 0 2px #3182ce}
+td code{border:1px solid transparent;cursor:pointer}
+.note{font-size:11px;color:#718096;padding:4px 0}
+.fr{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fg{flex:1;min-width:160px}
+.fg label{display:block;font-size:11px;font-weight:600;color:#4a5568;margin-bottom:4px}
+.fg select,.fg input{width:100%;padding:8px 12px;border:2px solid #e2e8f0;border-radius:8px;font-size:13px;background:#fff;transition:border-color .15s}
+.fg select:focus,.fg input:focus{outline:none;border-color:#2b6cb0;box-shadow:0 0 0 3px rgba(43,108,176,.1)}
+.srch input{width:100%;padding:9px 12px;border:2px solid #e2e8f0;border-radius:8px;font-size:13px;margin-bottom:8px}
+.srch input:focus{outline:none;border-color:#2b6cb0}
+.pl{max-height:320px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fafafa}
+.pi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #eef2f7;cursor:pointer;transition:background .1s}
+.pi:hover{background:#fff}.pi:last-child{border-bottom:none}
+.pi input{width:16px;height:16px;accent-color:#2b6cb0;flex-shrink:0}
+.pi .inf{flex:1;min-width:0}.pi .nm{font-size:13px;font-weight:500;color:#1a202c}.pi .sb{font-size:10px;color:#a0aec0;margin-top:2px;display:block}
+.pi .pr{font-size:13px;font-weight:600;color:#e53e3e;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cb{background:#fffbeb;border:2px solid #f6e05e;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:12px}
+.cb .ti{font-weight:600;color:#744210;margin-bottom:6px}
+.ci{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #f6e05e;border-radius:6px;padding:3px 8px;margin:3px 3px 0 0;font-size:11px;transition:all .1s}
+.ci:hover{background:#fffbeb}
+.ci .x{cursor:pointer;color:#e53e3e;font-weight:700;margin-left:2px;font-size:14px;line-height:1}
+.ci .x:hover{color:#c53030}
+.btn{padding:9px 24px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:4px}
+.bp{background:linear-gradient(135deg,#2b6cb0,#3182ce);color:#fff;box-shadow:0 2px 4px rgba(43,108,176,.25)}.bp:hover{background:linear-gradient(135deg,#1a365d,#2b6cb0);box-shadow:0 4px 8px rgba(43,108,176,.3);transform:translateY(-1px)}
+.bs{background:#edf2f7;border:none;border-radius:8px;padding:6px 14px;font-size:12px;cursor:pointer;color:#4a5568;transition:all .15s}.bs:hover{background:#e2e8f0;color:#2d3748}
+.bc{background:linear-gradient(135deg,#2b6cb0,#3182ce);color:#fff;display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border:none;border-radius:6px;font-size:11px;cursor:pointer;font-weight:500;transition:all .15s}.bc:hover{background:linear-gradient(135deg,#1a365d,#2b6cb0);transform:translateY(-1px);box-shadow:0 2px 4px rgba(43,108,176,.3)}
+.res{display:none;margin-top:12px}.res.on{display:block}
+.res table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.res th{background:#f8fafc;color:#4a5568;font-weight:600;padding:10px 12px;text-align:center;border-bottom:2px solid #e2e8f0;white-space:nowrap}
+.res td{padding:10px 12px;border-bottom:1px solid #f0f4f8;text-align:center;vertical-align:middle}
+.res td:first-child{text-align:left}
+.res tr:last-child td{border-bottom:none}
+.res tr:hover td{background:#f7fafc}
+.res .tot{font-weight:700;background:#fffbeb !important;color:#744210}
+.res .tot td{border-top:2px solid #f6e05e}
+.res .sv{background:#f0fff4 !important;color:#276749;font-weight:600}
+.res .sv td{border-top:2px solid #9ae6b4}
+.res .pct{font-weight:700;color:#e53e3e;background:#fff5f5;padding:4px 8px;border-radius:6px;display:inline-block;min-width:50px}
+.res .money{font-variant-numeric:tabular-nums;font-weight:600;color:#2d3748;white-space:nowrap}
+.res .money.sale{color:#276749}
+.res .nm{font-weight:500;color:#2d3748}
+.res .mcode{font-family:monospace;font-size:11px;color:#2b6cb0;background:#edf2f7;padding:3px 6px;border-radius:4px;display:inline-block;margin-right:4px}
+.res .mcopy{font-size:10px;padding:2px 6px}
+.period-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:#edf2f7;border-radius:20px;font-size:11px;color:#4a5568;margin-top:8px}
+.period-badge.gold{background:#fffbeb;color:#744210}
+.em{text-align:center;padding:20px;color:#a0aec0;font-size:12px}
+.tag{display:inline-block;font-size:9px;padding:1px 5px;border-radius:3px;font-weight:500}
+.t1{background:#bee3f8;color:#2b6cb0}.t2{background:#ebf8ff;color:#2b6cb0}
+.fw{width:100%;border-collapse:separate;border-spacing:0;font-size:11px;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.fw th,.fw td{padding:6px 8px;text-align:center;border-bottom:1px solid #edf2f7;line-height:1.3}
+.fw th{background:#f7fafc;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.3px;color:#4a5568;position:sticky;top:0;z-index:1;border-bottom:2px solid #e2e8f0;white-space:nowrap}
+.fw td{border-bottom:1px solid #f0f4f8;transition:background .1s}
+.fw tr:last-child td{border-bottom:none}
+.fw tr:hover td{background:#f7fafc}
+.fw td.high{background:#fffbeb!important;border-left:2px solid #f6e05e;border-right:2px solid #f6e05e}
+.fw td.high:hover{background:#fefcbf!important}
+.fw code{font-size:8px;padding:1px 5px;border-radius:3px;background:#edf2f7;font-family:monospace;transition:all .1s}
+.fw code:hover{background:#bee3f8}
+.fw thead th:first-child{border-radius:8px 0 0 0}
+.fw thead th:last-child{border-radius:0 8px 0 0}
+@media(max-width:768px){.fr{flex-direction:column}.fg{min-width:100%}.hdr h1{font-size:17px}}
+
+/* Table makeover */
+.tbl-wrap{overflow-x:auto}
+.tbl-wrap table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;min-width:700px}
+.tbl-wrap th{background:#2b6cb0;color:#fff;padding:8px 6px;font-weight:600;text-align:center;white-space:nowrap;position:sticky;top:0;z-index:1}
+.tbl-wrap th:first-child{text-align:left;min-width:180px;max-width:280px;white-space:normal}
+.tbl-wrap td{padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:center;vertical-align:middle}
+.tbl-wrap td:first-child{text-align:left;font-weight:500;font-size:11px;line-height:1.3;max-width:280px}
+.tbl-wrap tr:hover td{background:#ebf8ff}
+.tbl-wrap .td{padding:4px 6px;border-radius:4px;display:inline-block}
+.tbl-wrap .code{font-family:monospace;font-size:10px;background:#f7fafc;border:1px solid #e2e8f0;padding:2px 5px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.tbl-wrap .code:hover{background:#ebf8ff;border-color:#63b3ed}
+.tbl-wrap .pct-badge{color:#c05621;font-weight:600}
+.tbl-wrap .price-badge{color:#2b6cb0;font-weight:600}
+.tbl-wrap .hdr2{background:#e2e8f0;padding:6px 8px;font-weight:600;font-size:11px;color:#2d3748;border-radius:4px 4px 0 0;margin-top:10px}
+/* Section headers inside tables */
+.tbl-wrap .sec-hdr{background:#edf2f7;font-weight:600;font-size:11px;color:#2d3748;padding:6px 8px;border-radius:4px;margin:6px 0 2px}
+</style>
+</head>
+<body>
+<div class="ctn">
+<div class="hdr">
+  <h1>🏫 Tra cứu Ưu đãi &amp; Học phí 2027</h1>
+  <p style="font-size:13px;opacity:.9">HOCMAI — Topuni2027 · Topclass2027</p>
+  <div class="st" id="stats"></div>
+</div>
+
+<div class="tabs">
+  <div class="tab on" onclick="swt('tu')">📚 Topuni2027</div>
+  <div class="tab" onclick="swt('tc')">📘 Topclass2027</div>
+  <div class="tab" onclick="swt('gs')">👩‍🏫 Gia sư 2027</div>
+</div>
+
+<!-- ═══ TOPUNI ═══ -->
+<div id="p-tu" class="pnl on">
+  <div class="stabs"><div class="stab on" onclick="sws('tu','tab')">📋 Bảng ưu đãi</div><div class="stab" onclick="sws('tu','calc')">🧮 Tính phí</div></div>
+  <div id="tu-tab" class="pnl-s on">
+    <div class="crd"><h3>📋 Chương trình ưu đãi Topuni2027</h3>
+      <div class="note">Ưu đãi theo gói sản phẩm × kỳ đăng ký × đối tượng khách hàng</div>
+      <div id="tuGoldBanner"></div>
+      <div id="tuTableWrap" class="tbl-wrap"></div>
+    </div>
+  </div>
+  <div id="tu-calc" class="pnl-s">
+    <div class="crd"><h3>🧮 Tính học phí Topuni2027</h3>
+      <div class="fr">
+        <div class="fg"><label>Đối tượng</label><select id="tuCust"><option value="KH mới">KH đăng kí lần đầu</option><option value="KH cũ">Khách hàng cũ</option></select></div>
+        <div class="fg" style="min-width:100px"><label>&nbsp;</label><div style="padding:8px 12px;background:#edf2f7;border-radius:8px;font-size:11px;color:#4a5568;display:flex;align-items:center;gap:4px;height:37px" id="tuPeriodBadge"></div></div>
+      </div>
+      <div class="srch"><input type="text" id="tuSearch" placeholder="🔍 Tìm sản phẩm..." oninput="fltr('tu')"></div>
+      <div style="font-size:10px;color:#718096;margin-bottom:4px">Tích chọn sản phẩm muốn mua:</div>
+      <div class="pl" id="tuPL"></div>
+      <div id="tuCB" class="cb" style="display:none"><div class="ti">🛒 Đã chọn: <span id="tuCC">0</span> SP — Tổng: <span id="tuCT">0</span>đ</div><div id="tuCI"></div></div>
+      <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <button class="btn bp" onclick="calcTU()">🧮 Tính học phí</button>
+        <button class="bs" onclick="clrTU()">🗑️ Xoá</button>
+      </div>
+      <div id="tuRes" class="res"><div id="tuRC"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOPCLASS ═══ -->
+<div id="p-tc" class="pnl">
+  <div class="stabs"><div class="stab on" onclick="sws('tc','tab')">📋 Bảng ưu đãi</div><div class="stab" onclick="sws('tc','calc')">🧮 Tính phí</div></div>
+  <div id="tc-tab" class="pnl-s on">
+    <div class="crd"><h3>📋 Chương trình ưu đãi Topclass2027</h3>
+      <div class="note">Ưu đãi theo loại sản phẩm × số lượng chương trình × kỳ đăng ký</div>
+      <div id="tcGoldBanner"></div>
+      <div id="tcTableWrap" class="tbl-wrap"></div>
+    </div>
+  </div>
+  <div id="tc-calc" class="pnl-s">
+    <div class="crd"><h3>🧮 Tính học phí Topclass2027</h3>
+      <div class="fr">
+        <div class="fg"><label>Đối tượng</label><select id="tcCust"><option value="KH mới">KH đăng kí lần đầu</option><option value="KH cũ">Khách hàng cũ</option></select></div>
+        <div class="fg" style="min-width:100px"><label>&nbsp;</label><div style="padding:8px 12px;background:#edf2f7;border-radius:8px;font-size:11px;color:#4a5568;display:flex;align-items:center;gap:4px;height:37px" id="tcPeriodBadge"></div></div>
+      </div>
+      <div class="srch"><input type="text" id="tcSearch" placeholder="🔍 Tìm chương trình..." oninput="fltr('tc')"></div>
+      <div style="font-size:10px;color:#718096;margin-bottom:4px">Tích chọn SP (ưu đãi tính theo <b>số lượng cùng loại</b>):</div>
+      <div class="pl" id="tcPL"></div>
+      <div id="tcCB" class="cb" style="display:none"><div class="ti">🛒 Đã chọn: <span id="tcCC">0</span> SP — Tổng: <span id="tcCT">0</span>đ</div><div id="tcCI"></div></div>
+      <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <button class="btn bp" onclick="calcTC()">🧮 Tính học phí</button>
+        <button class="bs" onclick="clrTC()">🗑️ Xoá</button>
+      </div>
+      <div id="tcRes" class="res"><div id="tcRC"></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ GIA SƯ ═══ -->
+<div id="p-gs" class="pnl">
+  <div class="stabs"><div class="stab on" onclick="sws('gs','tab')">📋 Bảng học phí</div><div class="stab" onclick="sws('gs','calc')">🧮 Tính học phí</div></div>
+  <div id="gs-tab" class="pnl-s on">
+    <div class="crd"><h3>📋 Bảng học phí Gia sư 2027</h3>
+      <div class="note">Hiển thị học phí niêm yết, ưu đãi theo ngày thường/ngày vàng và mã ưu đãi</div>
+      <div id="gsGoldBanner"></div>
+      <div id="gsTableWrap" class="tbl-wrap"></div>
+    </div>
+  </div>
+  <div id="gs-calc" class="pnl-s">
+    <div class="crd"><h3>🧮 Tính học phí Gia sư 2027</h3>
+      <div class="fr">
+        <div class="fg"><label>Đối tượng</label><select id="gsCust"><option value="KH mới">KH đăng kí lần đầu</option><option value="KH cũ">Khách hàng cũ</option></select></div>
+        <div class="fg" style="min-width:100px"><label>&nbsp;</label><div style="padding:8px 12px;background:#edf2f7;border-radius:8px;font-size:11px;color:#4a5568;display:flex;align-items:center;gap:4px;height:37px" id="gsPeriodBadge"></div></div>
+      </div>
+      <div class="srch"><input type="text" id="gsSearch" placeholder="🔍 Tìm chương trình..." oninput="fltr('gs')"></div>
+      <div style="font-size:10px;color:#718096;margin-bottom:4px">Tích chọn chương trình muốn mua:</div>
+      <div class="pl" id="gsPL"></div>
+      <div id="gsCB" class="cb" style="display:none"><div class="ti">🛒 Đã chọn: <span id="gsCC">0</span> SP — Tổng: <span id="gsCT">0</span>đ</div><div id="gsCI"></div></div>
+      <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <button class="btn bp" onclick="calcGS()">🧮 Tính học phí</button>
+        <button class="bs" onclick="clrGS()">🗑️ Xoá</button>
+      </div>
+      <div id="gsRes" class="res"><div id="gsRC"></div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+let D=null;
+const P=['Ngày thường','Ngày vàng (03/06-05/06/2026)','Ngày vàng (08/06-09/06/2026)','Ngày vàng (13/06-14/06/2026)','Ngày vàng (17/06-18/06/2026)'];
+const GDAY=[[new Date(2026,5,3),new Date(2026,5,5)],[new Date(2026,5,8),new Date(2026,5,9)],[new Date(2026,5,13),new Date(2026,5,14)],[new Date(2026,5,17),new Date(2026,5,18)]];
+
+function isGD(){const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());for(const[s,e]of GDAY){const end=new Date(e.getFullYear(),e.getMonth(),e.getDate(),23,59,59);if(today>=new Date(s.getFullYear(),s.getMonth(),s.getDate())&&today<=end)return true}return false}
+function getGDIdx(){const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());for(let i=0;i<GDAY.length;i++){const[s,e]=GDAY[i];const end=new Date(e.getFullYear(),e.getMonth(),e.getDate(),23,59,59);if(today>=new Date(s.getFullYear(),s.getMonth(),s.getDate())&&today<=end)return i+1}return 0}
+function fmt(n){return n.toLocaleString('vi')}
+function cp(t){navigator.clipboard.writeText(t).catch(()=>{})}
+
+function swt(t){const idx={'tu':0,'tc':1,'gs':2}[t]??0;document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('on',i===idx));document.querySelectorAll('.pnl').forEach((e,i)=>e.classList.toggle('on',i===idx))}
+function sws(t,s){
+  const pp=document.getElementById('p-'+t);
+  pp.querySelectorAll('.stab').forEach((e,i)=>e.classList.toggle('on',i===(s==='tab'?0:1)));
+  pp.querySelectorAll('.pnl-s').forEach(e=>e.classList.remove('on'));
+  document.getElementById(t+'-'+s).classList.add('on');
+}
+function fltr(t){const q=document.getElementById(t+'Search').value.toLowerCase();document.querySelectorAll('#'+t+'PL .pi').forEach(e=>{e.style.display=(!q||e.querySelector('.inf').textContent.toLowerCase().includes(q))?'':'none'})}
+function copyCode(c){if(c&&c!=='-'&&c!=='nan'){cp(c);note('📋 Đã copy: '+c)}else note('Không có mã ưu đãi!')}
+
+// ── GOLDEN BANNER & PERIOD BADGE ──
+function addGoldBanner(){
+  const gd=isGD();
+  if(gd){
+    const b='<div class="gold"><span class="icon">🎉</span><div>Hôm nay là <b>NGÀY VÀNG</b>, chúc bạn chốt đơn thành công! 🎉</div></div>';
+    document.getElementById('tuGoldBanner').innerHTML=b;
+    document.getElementById('tcGoldBanner').innerHTML=b;
+    document.getElementById('gsGoldBanner').innerHTML=b;
+  }
+}
+
+// ═══ TOPUNI TABLE ═══
+function renderTUTable(){
+  const gd=getGDIdx(),isGD=gd>0;
+  const sm='#2b6cb0',sr='#e53e3e';
+  let h='<div style="overflow-x:auto;max-width:100%"><table class="fw" style="width:100%">';
+  h+='<thead><tr><th style="min-width:150px;max-width:220px">Sản phẩm</th><th style="width:90px">HP niêm yết</th>';
+  h+=`<th style="min-width:110px">Ngày thường<br><span style="font-weight:400;color:${sm}">KH mới</span></th><th style="min-width:110px">Ngày thường<br><span style="font-weight:400;color:${sr}">KH cũ</span></th>`;
+  if(isGD){
+    const p=P[gd];
+    h+=`<th style="min-width:120px;background:#fffbeb">${p.replace('Ngày vàng ','Vàng ')}<br><span style="font-weight:400;color:${sm}">KH mới</span></th><th style="min-width:120px;background:#fffbeb">${p.replace('Ngày vàng ','Vàng ')}<br><span style="font-weight:400;color:${sr}">KH cũ</span></th>`;
+  }
+  h+='</tr></thead><tbody>';
+  D.topuni_products.forEach(p=>{
+    h+=`<tr><td style="max-width:220px;overflow:hidden"><b>${p.goi}</b><br><span style="font-size:10px;color:#718096;overflow:hidden;text-overflow:ellipsis;display:block;max-width:220px;white-space:nowrap">${p.ten}</span></td><td style="white-space:nowrap;font-weight:600">${p.hp_ny?fmt(p.hp_ny)+'đ':'—'}</td>`;
+    const cells=(period,isGold)=>{
+      for(const[ct,clr]of[['KH mới',sm],['KH cũ',sr]]){
+        const d=p.discounts.find(x=>x.period===period&&x.cust===ct);
+        if(d){
+          const sp=d.price??(p.hp_ny?Math.round(p.hp_ny*(1-(d.pct||0))):0);
+          h+=`<td class="high" style="cursor:pointer" onclick="cp('${d.cart}')" title="Mã: ${d.cart}\nHP sau: ${fmt(sp)}đ">`;
+          if(d.price!=null) h+=`<span style="font-weight:700;font-size:13px;color:#dd6b20">${fmt(d.price)}đ</span>`;
+          else if(d.pct!=null) h+=`<span style="font-weight:700;font-size:13px">${Math.round(d.pct*100)}%</span>`;
+          else h+=`<span style="font-weight:700;font-size:13px">0%</span>`;
+          h+=`<br><span style="font-size:9px;color:#718096">${fmt(sp)}đ</span>`;
+          h+=`<br><code style="font-size:8px;color:${isGold?'#ed8936':'#2b6cb0'};background:#edf2f7;padding:1px 4px;border-radius:3px">${d.cart}</code></td>`;
+        }else h+=`<td style="color:#cbd5e0">—</td>`;
+      }
+    };
+    cells(P[0],false);
+    if(isGD) cells(P[gd],true);
+    h+='</tr>';
+  });
+  h+='</tbody></table></div>';
+  document.getElementById('tuTableWrap').innerHTML=h;
+}
+
+// ═══ TOPCLASS TABLE ═══
+function renderTCTable(){
+  const gd=getGDIdx(),isGD=gd>0;
+  const groups={};
+  D.topclass_discounts.forEach(d=>{
+    const k=d.loai+'|'+d.goi;if(!groups[k])groups[k]={loai:d.loai,goi:d.goi,data:{}};groups[k].data[d.sl+'_'+d.period+'_'+d.cust]=d;
+  });
+  const sm='#2b6cb0',sr='#e53e3e';
+  const gdPeriod=isGD?P[gd]:null;
+  let h='';
+  for(const[k,grp]of Object.entries(groups)){
+    h+=`<div style="margin-bottom:14px"><h4 style="font-size:13px;padding:6px 10px;background:#edf2f7;border-radius:6px 6px 0 0;font-weight:600"><span class="tag t1">${grp.loai}</span> · ${grp.goi}</h4>`;
+    h+='<div style="overflow-x:auto;max-width:100%"><table class="fw" style="width:100%"><thead><tr><th style="min-width:80px">Số chương trình</th>';
+    h+=`<th style="min-width:100px">Ngày thường<br><span style="font-weight:400;font-size:10px;color:${sm}">KH mới</span></th><th style="min-width:100px">Ngày thường<br><span style="font-weight:400;font-size:10px;color:${sr}">KH cũ</span></th>`;
+    if(isGD) h+=`<th style="min-width:110px;background:#fffbeb">${gdPeriod.replace('Ngày vàng ','Vàng ')}<br><span style="font-weight:400;font-size:10px;color:${sm}">KH mới</span></th><th style="min-width:110px;background:#fffbeb">${gdPeriod.replace('Ngày vàng ','Vàng ')}<br><span style="font-weight:400;font-size:10px;color:${sr}">KH cũ</span></th>`;
+    h+='</tr></thead><tbody>';
+    for(const sl of [1,2,3]){
+      let hasData=false;
+      for(const ct of['KH mới','KH cũ'])if(grp.data[sl+'_Ngày thường_'+ct])hasData=true;
+      if(isGD) for(const ct of['KH mới','KH cũ'])if(grp.data[sl+'_'+gdPeriod+'_'+ct])hasData=true;
+      if(!hasData)continue;
+      h+=`<tr><td>${sl}</td>`;
+      const cells=(period,isGold)=>{
+        for(const[ct,cl]of[['KH mới',sm],['KH cũ',sr]]){
+          const d=grp.data[sl+'_'+period+'_'+ct];
+          if(d){const tcTxt=d.price!=null?fmt(d.price)+'đ':Math.round((d.pct||0)*100)+'%';h+=`<td class="high" style="cursor:pointer;font-size:11px" onclick="cp('${d.cart}')">${tcTxt}<br><code style="font-size:7px;color:${isGold?'#ed8936':'#2b6cb0'};background:#edf2f7;padding:1px 3px">${d.cart}</code></td>`;}
+          else h+=`<td style="color:#cbd5e0;font-size:11px">—</td>`;
+        }
+      };
+      cells('Ngày thường',false);
+      if(isGD) cells(gdPeriod,true);
+      h+='</tr>';
+    }
+    h+='</tbody></table></div></div>';
+  }
+  document.getElementById('tcTableWrap').innerHTML=h;
+}
+
+function fmtUu(n){if(n==null)return'—';if(typeof n==='number'){if(n>0&&n<1)return Math.round(n*100)+'%';return fmt(n)+'đ'}return n}
+function renderGSTable(){
+  const gd=getGDIdx(),isGD=gd>0;
+  const sm='#2b6cb0',sr='#e53e3e';
+  let h='<div style="overflow-x:auto;max-width:100%"><table class="fw" style="width:100%"><thead><tr><th style="min-width:160px">Chương trình</th><th style="width:60px">Mã</th><th style="width:50px">Buổi</th><th style="width:90px">HP niêm yết</th>';
+  h+=`<th style="min-width:110px">Ngày thường<br><span style="font-weight:400;font-size:10px;color:${sm}">KH mới</span></th><th style="min-width:110px">Ngày thường<br><span style="font-weight:400;font-size:10px;color:${sr}">KH cũ</span></th>`;
+  if(isGD){
+    const p=P[gd];
+    h+=`<th style="min-width:120px;background:#fffbeb">${p.replace('Ngày vàng ','Vàng ')}<br><span style="font-weight:400;font-size:10px;color:${sm}">KH mới</span></th><th style="min-width:120px;background:#fffbeb">${p.replace('Ngày vàng ','Vàng ')}<br><span style="font-weight:400;font-size:10px;color:${sr}">KH cũ</span></th>`;
+  }
+  h+='</tr></thead><tbody>';
+  D.gs_products.forEach(p=>{
+    h+=`<tr><td><b>${p.ten}</b></td><td><code>${p.ma}</code></td><td>${p.so_buoi}</td><td>${fmt(p.hp_ny)}đ</td>`;
+    const cells=(period,isGold)=>{
+      for(const[ct,clr]of[['KH mới',sm],['KH cũ',sr]]){
+        const d=p.discounts.find(x=>x.period===period&&x.cust===ct);
+        if(d){
+          const gsDisc=d.price!=null?(p.hp_ny-d.price):null;
+          const gsTxt=gsDisc?fmt(gsDisc)+'đ':Math.round((d.pct||0)*100)+'%';
+          const gsSp=d.price||Math.round(p.hp_ny*(1-(d.pct||0)));
+          const gsClr=gsDisc?'#dd6b20':'';
+          h+=`<td class="high" style="cursor:pointer;font-size:11px" onclick="cp('${d.cart}')"><span style="font-weight:700${gsClr?';color:'+gsClr:''}">${gsTxt}</span><br><span style="font-size:8px;color:#718096">${fmt(gsSp)}đ</span><br><code style="font-size:7px;color:${isGold?'#ed8936':'#2b6cb0'};background:#edf2f7;padding:1px 3px">${d.cart}</code></td>`;
+        }else h+=`<td style="color:#cbd5e0;font-size:11px">—</td>`;
+      }
+    };
+    cells('Ngày thường',false);
+    if(isGD) cells(P[gd],true);
+    h+='</tr>';
+  });
+  h+='</tbody></table></div>';
+  document.getElementById('gsTableWrap').innerHTML=h;
+}
+
+function clrTU(){document.querySelectorAll('#tuPL input').forEach(c=>c.checked=false);mkCart('tu',[]);document.getElementById('tuRes').classList.remove('on')}
+function clrTC(){document.querySelectorAll('#tcPL input').forEach(c=>c.checked=false);mkCart('tc',[]);document.getElementById('tcRes').classList.remove('on')}
+
+// ── CART DISPLAY (show only CHECKED items) ──
+function mkCart(t){
+  const pl=document.getElementById(t+'PL');
+  const ck=pl.querySelectorAll('input:checked');
+  const cata={'tu':D.topuni_full_catalog,'tc':D.topclass_full_catalog,'gs':D.gs_catalog}[t]||[];
+  const items=Array.from(ck).map(c=>cata[parseInt(c.value)]).filter(Boolean);
+  const cc=document.getElementById(t+'CC'),ct=document.getElementById(t+'CT'),ci=document.getElementById(t+'CI');
+  document.getElementById(t+'CB').style.display=items.length?'block':'none';
+  if(!items.length)return;
+  const total=items.reduce((s,i)=>s+(i.hp||0),0);
+  cc.textContent=items.length;ct.textContent=fmt(total)+'đ';
+  ci.innerHTML=items.map(i=>`<span class="ci">${i.ten||i.goi||i.ma||"?"}<span class="x" onclick="Array.from(document.getElementById('${t}PL').querySelectorAll('input')).forEach(c=>{if(c.nextElementSibling?.textContent?.includes('${(i.ten||i.goi||i.ma||"?").replace(/'/g,"\\'")}')||c.parentElement.querySelector('.inf .nm')?.textContent==='${(i.ten||i.goi||i.ma||"?").replace(/'/g,"\\'")}')c.checked=false});mkCart('${t}')">×</span></span>`).join('');
+}
+
+function mkTUCart(){mkCart('tu')}
+function mkTCCart(){mkCart('tc')}
+function mkGSCart(){mkCart('gs')}
+function clrTU(){document.querySelectorAll('#tuPL input').forEach(c=>c.checked=false);mkCart('tu');document.getElementById('tuRes').classList.remove('on')}
+function clrTC(){document.querySelectorAll('#tcPL input').forEach(c=>c.checked=false);mkCart('tc');document.getElementById('tcRes').classList.remove('on')}
+function clrGS(){document.querySelectorAll('#gsPL input').forEach(c=>c.checked=false);mkCart('gs');document.getElementById('gsRes').classList.remove('on')}
+
+// ── HELPERS ──
+function note(m){var n=document.createElement('div');n.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a202c;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.2);opacity:0;transition:opacity .3s';n.textContent=m;document.body.appendChild(n);setTimeout(function(){n.style.opacity='1'},10);setTimeout(function(){n.style.opacity='0';setTimeout(function(){n.remove()},300)},2000)}
+
+// ═══ CALC TU ═══
+function calcTU(){
+  const ck=document.querySelectorAll('#tuPL input:checked');if(!ck.length)return note('Chọn ít nhất 1 sản phẩm!');
+  const pi=getGDIdx(),ct=document.getElementById('tuCust').value;
+  let items=Array.from(ck).map(c=>D.topuni_full_catalog[parseInt(c.value)]);
+  // Group by ma
+  const groups={};
+  items.forEach(item=>{const k=item.ma||'?';if(!groups[k])groups[k]={ma:k,items:[]};groups[k].items.push(item)});
+  let details=[];let used={};
+  const findD=function(p){return p.discounts.find(x=>x.period===P[pi]&&x.cust===ct)||p.discounts.find(x=>x.cust===ct)};
+  // Step 1: VIP2 combo (TOPVIPTD + TOPVIPTC)
+  if(groups['TOPVIPTD']&&groups['TOPVIPTC']){
+    const cc=Math.min(groups['TOPVIPTD'].items.length,groups['TOPVIPTC'].items.length);
+    const combo=D.topuni_products.find(p=>p.hp_ny===21000000);
+    if(combo){const d=findD(combo);if(d){
+      const sp=d.price??Math.round(combo.hp_ny*(1-d.pct));
+      const nms=[];
+      for(let i=0;i<cc;i++){
+        nms.push(groups['TOPVIPTD'].items[i].ten);
+        nms.push(groups['TOPVIPTC'].items[i].ten);
+      }
+      used['TOPVIPTD']=(used['TOPVIPTD']||0)+cc;
+      used['TOPVIPTC']=(used['TOPVIPTC']||0)+cc;
+      details.push({nm:'🎁 Combo: '+combo.goi+'<br><small>'+nms.join('<br>')+'</small>',ny:combo.hp_ny*cc,pct:d.pct,sa:sp*cc,code:d.cart});
+    }}
+  }
+  // Step 2: Combo Full (TOPVIPTD + TOPLD = Combo product at 15.5M)
+  if(groups['TOPVIPTD']&&groups['TOPLD']){
+    const cc=Math.min((groups['TOPVIPTD'].items.length-(used['TOPVIPTD']||0)),groups['TOPLD'].items.length);
+    const combo=D.topuni_products.find(p=>p.hp_ny===15500000);
+    if(combo&&cc>0){const d=findD(combo);if(d){
+      const sp=d.price??Math.round(combo.hp_ny*(1-d.pct));
+      const nms=groups['TOPLD'].items.slice(0,cc).map(i=>i.ten);
+      used['TOPVIPTD']=(used['TOPVIPTD']||0)+cc;
+      used['TOPLD']=(used['TOPLD']||0)+cc;
+      details.push({nm:'🎁 Combo: '+combo.goi+'<br><small>'+nms.join('<br>')+'</small>',ny:combo.hp_ny*cc,pct:d.pct,sa:sp*cc,code:d.cart});
+    }}
+  }
+  // Step 3: TOPNT (Nền tảng) - match by total hp to find correct SL discount
+  if(groups['TOPNT']){
+    const ntItems=groups['TOPNT'].items;
+    const totHP=ntItems.reduce((s,i)=>s+i.hp,0);
+    const p=D.topuni_products.find(x=>x.ma==='TOPNT'&&x.hp_ny===totHP)||D.topuni_products.find(x=>x.ma==='TOPNT'&&x.hp_ny===Math.min(...groups['TOPNT'].items.map(i=>i.hp)));
+    if(p){const d=findD(p);if(d){
+      const sp=d.price??Math.round(totHP*(1-d.pct));
+      details.push({nm:ntItems.map(i=>i.ten).join('<br>'),ny:totHP,pct:d.pct,sa:sp,code:d.cart});
+    }}
+  }
+  // Step 4: Remaining items (not in combo/SL groups)
+  for(const[gk,g]of Object.entries(groups)){
+    if(gk==='TOPNT')continue;
+    let remain=g.items.length-(used[gk]||0);
+    if(remain<=0)continue;
+    const ri=g.items.slice(g.items.length-remain);
+    const gNY=ri.reduce((s,i)=>s+i.hp,0);
+    // Match product by finding closest hp_ny
+    const p=D.topuni_products.find(x=>x.ma===gk&&Math.abs(x.hp_ny-gNY)<gNY*0.3)||D.topuni_products.find(x=>x.ma===gk);
+    if(p){const d=findD(p);if(d){
+      const sp=d.price??Math.round(gNY*(1-d.pct));
+      details.push({nm:ri.map(i=>i.ten).join('<br>'),ny:gNY,pct:d.pct,sa:sp,code:d.cart});
+    }}
+  }
+  // Totals
+  let tNY=details.reduce((s,d)=>s+d.ny,0),tSA=details.reduce((s,d)=>s+d.sa,0);
+  showRes('tu',details,tNY,tSA,ct,pi);
+}
+function showRes(t,d,tNY,tSA,ct,pi){
+  const el=document.getElementById(t+'Res');el.classList.add('on');
+  const isG=pi>0;
+  let r='<table><thead><tr><th style="text-align:left">Sản phẩm</th><th style="width:14%">Niêm yết</th><th style="width:10%">Giảm</th><th style="width:16%">Sau ưu đãi</th><th style="width:18%">Mã ưu đãi</th></tr></thead><tbody>';
+  d.forEach(x=>{
+    r+=`<tr><td><span class="nm">${x.nm}</span></td><td><span class="money">${fmt(x.ny)}đ</span></td><td>${x.pct>0?'<span class="pct">−'+Math.round(x.pct*100)+'%</span>':'<span style="color:#a0aec0">—</span>'}</td><td><span class="money sale">${fmt(x.sa)}đ</span></td>`;
+    if(x.code&&x.code!=='-'&&x.code!==''){r+=`<td><span class="mcode">${x.code}</span><button class="bc mcopy" onclick="copyCode('${x.code}')">📋</button></td>`}
+    else r+='<td style="color:#cbd5e0">—</td>';
+    r+='</tr>';
+  });
+  const sv=tNY-tSA;
+  r+=`</tbody><tfoot><tr class="tot"><td>TỔNG CỘNG</td><td><span class="money">${fmt(tNY)}đ</span></td><td></td><td><span class="money" style="font-size:15px;color:#744210">${fmt(tSA)}đ</span></td><td></td></tr>${sv>0?`<tr class="sv"><td colspan="5">💰 Tiết kiệm: <b>${fmt(sv)}đ</b></td></tr>`:''}</tfoot></table>`;
+  r+=`<div class="period-badge${isG?' gold':''}">📅 ${P[pi]} · 👤 ${ct}</div>`;
+  document.getElementById(t+'RC').innerHTML=r;el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ═══ CALC TC ═══
+function calcTC(){
+  const ck=document.querySelectorAll('#tcPL input:checked');if(!ck.length)return note('Chọn ít nhất 1 sản phẩm!');
+  const pi=getGDIdx(),ct=document.getElementById('tcCust').value;
+  const groups={};Array.from(ck).forEach(c=>{const p=D.topclass_full_catalog[parseInt(c.value)];const k=p.loai+'|'+p.goi;if(!groups[k])groups[k]={loai:p.loai,goi:p.goi,items:[]};groups[k].items.push(p)});
+  let details=[];let tNY=0,tSA=0;
+  for(const[gk,g]of Object.entries(groups)){
+    const sl=g.items.length;
+    const d=D.topclass_discounts.find(x=>x.loai===g.loai&&x.goi===g.goi&&x.sl===sl&&x.period===P[pi]&&x.cust===ct)||D.topclass_discounts.find(x=>x.loai===g.loai&&x.goi===g.goi&&x.sl===sl&&x.cust===ct)||D.topclass_discounts.find(x=>x.loai===g.loai&&x.goi===g.goi&&x.sl===1&&x.period===P[pi]&&x.cust===ct)||D.topclass_discounts.find(x=>x.loai===g.loai&&x.goi===g.goi&&x.sl===1&&x.cust===ct);
+    const pct=d?d.pct:0;const code=d?d.cart:'';
+    let gNY=0,gSA=0;g.items.forEach(i=>{gNY+=i.hp;gSA+=Math.round(i.hp*(1-pct))});
+    tNY+=gNY;tSA+=gSA;
+    const nms=g.items.map(x=>x.ten||x.goi||'?').join('<br>');
+    details.push({nm:`<span class="tag t2">${g.loai}</span> (×${sl}): ${g.goi}<br><small>${nms}</small>`,ny:gNY,pct,sa:gSA,code});
+  }
+  showRes('tc',details,tNY,tSA,ct,pi);
+}
+
+// ═══ CALC GS ═══
+function calcGS(){
+  const ck=document.querySelectorAll('#gsPL input:checked');if(!ck.length)return note('Chọn ít nhất 1 sản phẩm!');
+  const pi=getGDIdx(),ct=document.getElementById('gsCust').value;
+  const groups={};Array.from(ck).forEach(c=>{const p=D.gs_full_catalog[parseInt(c.value)];const k=p.ma;if(!groups[k])groups[k]={ma:k,items:[]};groups[k].items.push(p)});
+  let details=[];let tNY=0,tSA=0;
+  for(const[gk,g]of Object.entries(groups)){
+    const sl=g.items.length;
+    const prog=D.gs_products.find(x=>x.ma===gk);
+    if(prog){
+      // Per-unit price is hp_buoi; total niem yet = sl * hp_buoi * buoi
+      const unitHP=prog.hp_ny;
+      // For multiple same-ma items, calculate total
+      const gNY=g.items.reduce((s,i)=>s+i.hp,0);
+      const dd=prog.discounts.find(x=>x.period===P[pi]&&x.cust===ct)||prog.discounts.find(x=>x.cust===ct);
+      const pct_val=dd?(dd.pct!=null?dd.pct:0):0;
+      const price_val=dd?(dd.price!=null?dd.price:null):null;
+      const code=dd?dd.cart:'';
+      const gSA=price_val||Math.round(gNY*(1-pct_val));
+      const gPct=price_val?1-price_val/gNY:pct_val;
+      tNY+=gNY;tSA+=gSA;
+      const nms=g.items.map(i=>i.ten).join(', ');
+      details.push({nm:prog.ten+' (×'+sl+'): '+nms,ny:gNY,pct:gPct,sa:gSA,code});
+    }else{
+      const gNY=g.items.reduce((s,i)=>s+i.hp,0);
+      tNY+=gNY;tSA+=gNY;
+      details.push({nm:g.items.map(i=>i.ten).join(', '),ny:gNY,pct:0,sa:gNY,code:'-'});
+    }
+  }
+  showRes('gs',details,tNY,tSA,ct,pi);
+}
+
+// ═══ RENDER CATALOGS ═══
+function renderTUPL(){
+  document.getElementById('tuPL').innerHTML=D.topuni_full_catalog.map((p,i)=>`<div class="pi"><input type="checkbox" value="${i}" onchange="mkTUCart()"><div class="inf"><div class="nm">${p.ten}</div><div class="sb">Mã: ${p.ma||'-'} · HP: ${fmt(p.hp)}đ</div></div><div class="pr">${fmt(p.hp)}đ</div></div>`).join('');
+}
+function renderTCPL(){
+  const groups={};
+  D.topclass_full_catalog.forEach((p,i)=>{
+    if(!groups[p.loai])groups[p.loai]={};
+    if(!groups[p.loai][p.goi])groups[p.loai][p.goi]=[];
+    groups[p.loai][p.goi].push({...p,idx:i});
+  });
+  let h='';
+  for(const[loai,gois]of Object.entries(groups)){
+    h+='<div class="group-h">📂 '+loai+'</div>';
+    for(const[goi,items]of Object.entries(gois)){
+      h+='<div class="group-sub">'+goi+'</div>';
+      items.forEach(p=>{
+        h+='<div class="pi"><input type="checkbox" value="'+p.idx+'" onchange="mkTCCart()"><div class="inf"><div class="nm">'+p.ten+'</div><div class="sb"><span class="tag t1">'+p.loai+'</span> Lớp '+(p.lop||'?')+' · '+(p.mon||'?')+'</div></div><div class="pr">'+fmt(p.hp)+'đ</div></div>';
+      });
+    }
+  }
+  document.getElementById('tcPL').innerHTML=h;
+}
+function renderGSPL(){
+  document.getElementById('gsPL').innerHTML=D.gs_full_catalog.map((p,i)=>`<div class="pi"><input type="checkbox" value="${i}" onchange="mkGSCart()"><div class="inf"><div class="nm">${p.ten}</div><div class="sb">Mã: ${p.ma||'-'} · HP: ${fmt(p.hp)}đ</div></div><div class="pr">${fmt(p.hp)}đ</div></div>`).join('');
+}
+
+// ═══ INIT ═══
+function updatePeriodBadges(){
+  const pi=getGDIdx();
+  const html=pi>0?'⚡ '+P[pi]:'📅 '+P[0];
+  document.getElementById('tuPeriodBadge').innerHTML=html;
+  document.getElementById('tcPeriodBadge').innerHTML=html;
+}
+async function init(){
+  try{const r=await fetch('data.json');D=await r.json();
+    document.getElementById('stats').textContent=`ð¦ Topuni: ${D.topuni_products.length} gói · ${D.topuni_full_catalog.length} CT  |  ð Topclass: ${D.topclass_discounts.length} Æu đãi · ${D.topclass_full_catalog.length} CT  |  ð¤¦ Gia sư: ${D.gs_products.length} gói · ${D.gs_full_catalog.length} SP`;
+    addGoldBanner();updatePeriodBadges();
+    renderTUPL();renderTUTable();
+    renderTCPL();renderTCTable();
+    renderGSPL();renderGSTable();
+  }catch(e){document.querySelector('.hdr').innerHTML+=`<div style="color:#feb2b2;margin-top:6px">❌ ${e.message} — Mở qua <b>mo_web.bat</b></div>`}
+}
+init();
+</script>
+</body>
+</html>
